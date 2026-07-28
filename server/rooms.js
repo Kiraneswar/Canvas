@@ -94,6 +94,17 @@ class RoomManager {
     return null;
   }
 
+  updateUserName(socketId, newName) {
+    for (const room of this.rooms.values()) {
+      if (room.users.has(socketId)) {
+        const user = room.users.get(socketId);
+        user.name = newName || user.name;
+        return { user, room };
+      }
+    }
+    return null;
+  }
+
   getRoomUsersList(roomId) {
     if (!this.rooms.has(roomId)) return [];
     const room = this.rooms.get(roomId);
@@ -110,3 +121,4 @@ class RoomManager {
 }
 
 module.exports = RoomManager;
+

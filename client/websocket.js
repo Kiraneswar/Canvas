@@ -12,15 +12,15 @@ class WebSocketClient {
     this.autoReconnect = true;
     this.reconnectAttempts = 0;
     this.maxReconnectAttempts = 10;
-    this.reconnectDelay = 1000; // Base 1s delay for exponential backoff
+    this.reconnectDelay = 1000;
 
     this.pendingStrokePoints = [];
     this.batchIntervalId = null;
     this.currentActiveStrokeId = null;
-    this.batchIntervalMs = 35; // Flush points every ~35ms
+    this.batchIntervalMs = 16; 
 
     this.lastCursorEmitTime = 0;
-    this.cursorThrottleMs = 65; // ~15 updates per second max
+    this.cursorThrottleMs = 25;
   }
 
   connect(url, roomId, userId, userName) {
@@ -172,11 +172,22 @@ class WebSocketClient {
     this.currentActiveStrokeId = null;
   }
 
+  sendElementAdd(element) {
+    this.send('stroke:end', { stroke: element });
+  }
+
+  sendUpdateName(userName) {
+    this.userName = userName;
+    this.send('user:update-name', { userName });
+  }
+
   sendCursorMove(x, y) {
     const now = Date.now();
     if (now - this.lastCursorEmitTime >= this.cursorThrottleMs) {
       this.lastCursorEmitTime = now;
-      this.send('cursor:move', { x, y });
+      const roundedX = Math.round(x * 10) / 10;
+      const roundedY = Math.round(y * 10) / 10;
+      this.send('cursor:move', { x: roundedX, y: roundedY });
     }
   }
 

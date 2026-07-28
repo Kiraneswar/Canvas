@@ -86,6 +86,22 @@ wss.on('connection', (ws) => {
           break;
         }
 
+        case 'user:update-name': {
+          const { userName } = message;
+          const result = roomManager.updateUserName(ws.id, userName);
+          if (result && result.room) {
+            broadcastToRoom(result.room.id, 'user:joined', {
+              user: {
+                userId: result.user.userId,
+                name: result.user.name,
+                color: result.user.color
+              },
+              users: roomManager.getRoomUsersList(result.room.id)
+            });
+          }
+          break;
+        }
+
         case 'stroke:start': {
           if (!currentRoomId) return;
           broadcastToRoom(currentRoomId, 'stroke:start', {
