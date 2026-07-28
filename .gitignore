@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Local data & temporary storage
+storage/*.json
+
+# Personal local notes & documentation (ignored by Git)
+LOCAL_NOTES.md
+.notes/
+*.local.*
+.env.local
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json

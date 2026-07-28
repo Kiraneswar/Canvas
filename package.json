@@ -1,0 +1,24 @@
+{
+  "name": "collaborative-canvas",
+  "version": "1.0.0",
+  "description": "Production-quality real-time collaborative drawing canvas application using Node.js, WebSockets, Vanilla JS, and HTML5 Canvas API.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": [
+    "canvas",
+    "collaborative",
+    "websockets",
+    "html5-canvas",
+    "realtime",
+    "undo-redo"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}

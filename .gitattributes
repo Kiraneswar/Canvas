@@ -1,0 +1,9 @@
+# Automatically strip '// LOCAL:' comments when committing code to Git
+*.js filter=strip-local-comments
+*.jsx filter=strip-local-comments
+*.ts filter=strip-local-comments
+*.tsx filter=strip-local-comments
+*.css filter=strip-local-comments
+*.html filter=strip-local-comments
+*.md filter=strip-local-comments
+*.json filter=strip-local-comments
