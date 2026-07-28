@@ -24,7 +24,7 @@ class WebSocketClient {
   }
 
   connect(url, roomId, userId, userName) {
-    this.url = url || `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`;
+    this.url = url || (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'ws://localhost:3000' : 'wss://canvas-backend-k8q2.onrender.com');
     this.roomId = roomId || 'default-room';
     this.userId = userId;
     this.userName = userName;
@@ -69,7 +69,7 @@ class WebSocketClient {
       console.warn(`WebSocket closed. Code: ${event.code}, Reason: ${event.reason}`);
       this.stopBatchFlushing();
       this.emitStatus('disconnected', 'Disconnected from server. Reconnecting...');
-      
+
       if (this.autoReconnect) {
         this.scheduleReconnect();
       }
